@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mimoza's Birthday Surprise 🌸</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Poppins', sans-serif; background: linear-gradient(135deg, #fdf1f6, #f7f4ff); overflow-y: auto; }
+    #starter, #main, #thanks { display: none; flex-direction: column; align-items: center; justify-content: center; text-align: center; width: 100%; max-width: 500px; padding: 40px 20px; min-height: 100vh; }
+    h1 { font-family: 'Playfair Display', serif; font-size: 32px; margin-bottom: 12px; }
+    p { font-size: 16px; line-height: 1.6; }
+    .button { margin-top: 20px; padding: 12px 20px; font-size: 15px; border: none; border-radius: 20px; background: linear-gradient(135deg, #f5c6d6, #e7d9ff); cursor: pointer; transition: 0.2s; }
+    .button:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(0,0,0,0.12); }
+    .restaurants { display: flex; flex-direction: column; gap: 14px; margin-top: 20px; }
+    .choice { display: none; margin-top: 20px; font-family: 'Playfair Display', serif; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  </style>
+</head>
+<body>
+
+<!-- STARTER PAGE -->
+<div id="starter" style="display:flex; flex-direction:column; align-items:center; justify-content:center;">
+  <h1>Something mysterious is coming… ✨</h1>
+  <p>Click below to start the adventure.</p>
+  <button class="button" onclick="startMain()">Start</button>
+</div>
+
+<!-- MAIN PAGE -->
+<div id="main">
+  <h1>Hi Mimoza ✨</h1>
+  <p>
+    Mimoza 💗<br><br>
+    For a second… just pause.<br>
+    Because this little game isn’t random — and it isn’t a mistake either.<br><br>
+    It’s me. Saify ✨<br><br>
+    I wanted to invite you in a way that feels a bit unexpected…<br>
+    something that makes you go <em>“wait… what’s happening?”</em> —<br>
+    and then smile when it clicks 🤍<br><br>
+    This is your birthday adventure 💫<br>
+    Beautiful food, beautiful energy, and the vibe you’re in the mood for.
+  </p>
+
+  <div class="restaurants">
+    <button class="button" onclick="choose('Epicurien')">Epicurien ✨<br><small>Elegant fine dining with live music</small></button>
+    <button class="button" onclick="choose('Lotus Club')">Lotus Club 🌙<br><small>Glamorous atmosphere with dance shows</small></button>
+    <button class="button" onclick="choose('La Trattoria')">La Trattoria 🍝<br><small>Cozy, romantic, cute date-night vibe</small></button>
+  </div>
+
+  <div class="choice" id="choice"></div>
+</div>
+
+<!-- THANK YOU / FINAL PAGE -->
+<div id="thanks">
+  <h1>💖 Bye bye Mimoza!</h1>
+  <p>Love you — can’t wait to celebrate you! See you on <strong>Friday, 9th of January</strong> ✨<br>Hope you’re smiling already, because your special day is almost here!</p>
+  <button class="button" onclick="restart()">Play Again</button>
+</div>
+
+<script>
+function startMain() {
+  document.getElementById('starter').style.display = 'none';
+  document.getElementById('main').style.display = 'flex';
+  window.scrollTo(0,0);
+}
+
+function choose(place) {
+  const choice = document.getElementById('choice');
+  choice.innerHTML = `You chose ✨<br><strong>${place}</strong><br><br>I love that choice already 💕<br>I’ll take care of everything.`;
+  choice.style.display = 'block';
+  setTimeout(() => {
+    document.getElementById('main').style.display = 'none';
+    document.getElementById('thanks').style.display = 'flex';
+    window.scrollTo(0,0);
+  }, 2000);
+
+  window.location.href = `mailto:?subject=Mimoza's Birthday Choice 💗&body=I choose: ${place}`;
+}
+
+function restart() {
+  document.getElementById('thanks').style.display = 'none';
+  document.getElementById('starter').style.display = 'flex';
+  window.scrollTo(0,0);
+}
+</script>
+
+<!-- CUTE MUSIC (XMAS VIBE, free and no ads) -->
+<audio autoplay loop>
+  <source src="https://files.freemusicarchive.org/storage-freemusicarchive-org/music/ccCommunity/Christmas/Instrumental_Christmas_-_The_Joy_of_Christmas/Instrumental_Christmas_-_The_Joy_of_Christmas.mp3" type="audio/mpeg">
+</audio>
+
+</body>
+</html>
